@@ -2,6 +2,7 @@
 /// <reference types="vite/client" />
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react-swc'
+import path from 'path'
 import { defineConfig } from 'vite'
 import svgr from 'vite-plugin-svgr'
 import tsconfigPaths from 'vite-tsconfig-paths'
@@ -34,5 +35,12 @@ export default defineConfig(() => ({
 		coverage: {
 			provider: 'istanbul'
 		}
+	},
+	alias: {
+		'@components': path.resolve(__dirname, 'src/components'),
+		'@hooks': path.resolve(__dirname, 'src/hooks'),
+		'@store': path.resolve(__dirname, 'src/store'),
+		'@shared': path.resolve(__dirname, 'src/shared'),
+		'@pages': path.resolve(__dirname, 'src/pages')
 	}
 }))

@@ -14,15 +14,21 @@
 		"noEmit": true,
 		"jsx": "react-jsx",
 		"types": ["vite-plugin-svgr/client", "vitest/globals"],
-		"paths": {
-			"@/*": ["./src/*"]
-		},
+		
 
 		/* Linting */
 		"strict": true,
 		"noUnusedLocals": true,
 		"noUnusedParameters": true,
-		"noFallthroughCasesInSwitch": true
+		"noFallthroughCasesInSwitch": true,
+		"paths": {
+			"@/*": ["./src/*"],
+      		"@components/*": ["src/components/*"],
+      		"@hooks/*": ["src/hooks/*"],
+      		"@store/*": ["src/store/*"],
+      		"@shared/*": ["src/shared/*"],
+      		"@pages/*": ["src/pages/*"]
+    }
 	},
 	"include": ["custom.d.ts", "env.d.ts", "src", "setupTest.ts"],
 	"exclude": ["node_modules", "tmp", ".vscode", ".husky"],

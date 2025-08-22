@@ -1,18 +1,19 @@
+import type { FilterChoose } from '@shared/api/types/Filter'
 import { useQuery } from '@tanstack/react-query'
 
-import type { FilterBase } from '@/shared/api/types/Filter'
+type FiltersPayload = { filterItems: FilterChoose[] }
 
-const fetchFilters = async (): Promise<FilterBase[]> => {
-	const result = await fetch('/public/filterData.json')
+const fetchFilters = async (): Promise<FiltersPayload> => {
+	const result = await fetch('/filterData.json')
 	if (!result.ok) {
 		throw new Error('Failed to load Filters data')
 	}
-	const data = (await result.json()) as FilterBase[]
+	const data = (await result.json()) as Promise<FiltersPayload>
 	return data
 }
 
 export const useFilterData = () => {
-	return useQuery<FilterBase[]>({
+	return useQuery<FiltersPayload>({
 		queryKey: ['filters'],
 		queryFn: fetchFilters,
 		staleTime: Infinity
