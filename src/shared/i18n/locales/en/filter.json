@@ -1,10 +1,9 @@
 {
-    "title": "Filters",
-    "cancel": "Use old folters",
-    "apply": "Apply",
-    "confirmMessage": "Do you want to apply new changes?",
-    "back": "Use old filter",
-    "confirm": "Apply new Filter",
-    "open": "Open filters"
+	"title": "Filters",
+	"cancel": "Use old folters",
+	"apply": "Apply",
+	"confirmMessage": "Do you want to apply new changes?",
+	"back": "Use old filter",
+	"confirm": "Apply new Filter",
+	"open": "Open filters"
 }
-
